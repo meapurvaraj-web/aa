@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Labor Attendance</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Labor controls">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">LA</div>
+          <div>
+            <h1>Labor Attendance</h1>
+            <p>Daily site register</p>
+          </div>
+        </div>
+
+        <section class="panel compact-panel">
+          <div class="panel-heading">
+            <h2>Add labor</h2>
+          </div>
+          <form id="laborForm" class="stacked-form">
+            <label>
+              Full name
+              <input id="laborName" name="laborName" type="text" autocomplete="off" required placeholder="e.g. Ramesh Kumar">
+            </label>
+            <label>
+              Role
+              <input id="laborRole" name="laborRole" type="text" autocomplete="off" placeholder="Mason, helper, painter">
+            </label>
+            <label>
+              Daily wage
+              <input id="laborWage" name="laborWage" type="number" min="0" step="1" placeholder="800">
+            </label>
+            <button class="primary-action" type="submit"><span class="btn-icon">+</span>Add labor</button>
+          </form>
+        </section>
+
+        <section class="panel compact-panel">
+          <div class="panel-heading">
+            <h2>Data</h2>
+          </div>
+          <div class="button-grid">
+            <button id="exportCsvBtn" class="secondary-action" type="button"><span class="btn-icon">CSV</span>Export</button>
+            <button id="backupBtn" class="secondary-action" type="button"><span class="btn-icon">BK</span>Backup</button>
+            <label class="secondary-action file-action">
+              <span class="btn-icon">IN</span>Import
+              <input id="restoreInput" type="file" accept="application/json">
+            </label>
+            <button id="printBtn" class="secondary-action" type="button"><span class="btn-icon">PR</span>Print</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Attendance date</p>
+            <input id="attendanceDate" class="date-input" type="date">
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              Search
+              <input id="searchInput" type="search" placeholder="Name or role">
+            </label>
+            <button id="sampleBtn" class="ghost-action" type="button">Load sample</button>
+            <button id="clearDayBtn" class="danger-action" type="button">Clear day</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Attendance summary">
+          <article class="stat-card present">
+            <span>Present</span>
+            <strong id="presentCount">0</strong>
+          </article>
+          <article class="stat-card absent">
+            <span>Absent</span>
+            <strong id="absentCount">0</strong>
+          </article>
+          <article class="stat-card half">
+            <span>Half day</span>
+            <strong id="halfCount">0</strong>
+          </article>
+          <article class="stat-card wages">
+            <span>Wages due</span>
+            <strong id="wageTotal">0</strong>
+          </article>
+        </section>
+
+        <section class="panel attendance-panel">
+          <div class="panel-heading table-heading">
+            <div>
+              <h2>Daily register</h2>
+              <p id="registerSubtext">No laborers added yet.</p>
+            </div>
+            <div class="status-legend" aria-label="Status legend">
+              <span><i class="dot present-dot"></i>Present</span>
+              <span><i class="dot absent-dot"></i>Absent</span>
+              <span><i class="dot half-dot"></i>Half</span>
+              <span><i class="dot leave-dot"></i>Leave</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Labor</th>
+                  <th>Status</th>
+                  <th>In</th>
+                  <th>Out</th>
+                  <th>OT hrs</th>
+                  <th>Pay</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="attendanceRows"></tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-visual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <h2>Start by adding your laborers</h2>
+            <p>Add names once, then mark daily attendance from this register.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="rowTemplate">
+      <tr>
+        <td class="person-cell">
+          <strong class="row-name"></strong>
+          <span class="row-role"></span>
+        </td>
+        <td>
+          <select class="status-select" aria-label="Attendance status">
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="half">Half day</option>
+            <option value="leave">Leave</option>
+          </select>
+        </td>
+        <td><input class="time-in" type="time" aria-label="In time"></td>
+        <td><input class="time-out" type="time" aria-label="Out time"></td>
+        <td><input class="overtime" type="number" min="0" step="0.5" aria-label="Overtime hours"></td>
+        <td class="pay-cell"></td>
+        <td><input class="notes" type="text" aria-label="Notes" placeholder="Optional"></td>
+        <td><button class="icon-action remove-btn" type="button" title="Remove labor">X</button></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
